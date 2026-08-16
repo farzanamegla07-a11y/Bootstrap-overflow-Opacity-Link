@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap Utility Classes</title>
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --navy: #071b46;
+      --blue: #0d5bea;
+      --purple: #713de0;
+      --green: #20a957;
+      --red: #ef2020;
+      --orange: #ffab00;
+      --info: #18a9cc;
+      --border: #dce5f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #10224a;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+
+    .top-navbar {
+      height: 60px;
+      background: linear-gradient(90deg, #081d49, #071a42);
+      display: flex;
+      align-items: center;
+      padding: 0 27px;
+      color: white;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #7845eb, #5c27d5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 31px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 12px 20px;
+      border-radius: 6px;
+    }
+
+    .nav-links a.active {
+      background: #1255bc;
+    }
+
+    /* ---------------- PAGE ---------------- */
+
+    .page {
+      padding: 12px 24px 22px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 17px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: #0c1d42;
+      font-size: 43px;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      color: #52627d;
+      font-size: 20px;
+    }
+
+    /* ---------------- CARDS ---------------- */
+
+    .utility-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fff 0%, #fbfcff 100%);
+      padding: 14px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .utility-card h2 {
+      color: #0c214c;
+      font-size: 20px;
+      margin: 0 0 16px;
+      font-weight: 800;
+    }
+
+    .utility-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.08fr 1fr .9fr;
+      gap: 16px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .96fr .98fr 1.1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    /* ---------------- BACKGROUND ---------------- */
+
+    .bg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .bg-box {
+      height: 55px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .bg-primary {
+      background: #1260ed;
+    }
+
+    .bg-success {
+      background: #17a954;
+    }
+
+    .bg-danger {
+      background: #f21c20;
+    }
+
+    .bg-warning {
+      background: #ffad08;
+    }
+
+    .bg-info {
+      background: #17a8c9;
+    }
+
+    .bg-light {
+      background: #e8edf5;
+      color: #182033;
+    }
+
+    .bg-dark {
+      background: #26303d;
+    }
+
+    .bg-white {
+      background: #fff;
+      color: #202532;
+      border: 1px solid #bfc7d5;
+    }
+
+    .small-bg-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    /* ---------------- COLOUR ---------------- */
+
+    .color-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: center;
+      font-size: 15px;
+    }
+
+    .color-class {
+      font-weight: 700;
+    }
+
+    .primary {
+      color: #0d5bea;
+    }
+
+    .success {
+      color: #16a34a;
+    }
+
+    .danger {
+      color: #ef2020;
+    }
+
+    .warning {
+      color: #f59e0b;
+    }
+
+    .info {
+      color: #0d9fc5;
+    }
+
+    .muted {
+      color: #737d91;
+    }
+
+    .dark {
+      color: #172033;
+    }
+
+    .light {
+      color: #727c90;
+    }
+
+    /* ---------------- BORDER ---------------- */
+
+    .border-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .border-demo {
+      height: 45px;
+      border-radius: 4px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      color: #171c27;
+    }
+
+    .border-default {
+      border: 1px solid #c4c9d2;
+    }
+
+    .border-primary {
+      border: 1px solid #0d5bea;
+    }
+
+    .border-success {
+      border: 1px solid #16a34a;
+    }
+
+    .border-danger {
+      border: 1px solid #ef2020;
+    }
+
+    .border-warning {
+      border: 1px solid #f5a900;
+    }
+
+    .border-none {
+      border: none;
+    }
+
+    /* ---------------- DISPLAY ---------------- */
+
+    .display-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .display-block {
+      height: 45px;
+      background: #1260ed;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 23px;
+    }
+
+    .inline-box {
+      flex: 1;
+      height: 44px;
+      border: 1px solid;
+      border-radius: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .inline-green {
+      border-color: #16a34a;
+      color: #16a34a;
+    }
+
+    .inline-blue {
+      border-color: #0d5bea;
+      color: #0d5bea;
+    }
+
+    .flex-demo {
+      background: #eee7ff;
+      padding: 9px 10px 10px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .flex-title {
+      color: #6429ce;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .flex-items {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .flex-item {
+      width: 65px;
+      height: 46px;
+      background: #7439dc;
+      border-radius: 2px;
+    }
+
+    .none-demo {
+      height: 51px;
+      border: 1px solid #f5ce61;
+      background: #fff9e8;
+      color: #e29b00;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* ---------------- TEXT ---------------- */
+
+    .text-card {
+      padding-bottom: 12px;
+    }
+
+    .text-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      margin-bottom: 14px;
+      font-size: 14px;
+      align-items: center;
+    }
+
+    .text-start {
+      text-align: left;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-end {
+      text-align: right;
+    }
+
+    .text-divider {
+      border-top: 1px solid #d8dce3;
+      margin: 6px 0 17px;
+    }
+
+    .text-upper {
+      color: #ed1717;
+      font-weight: 700;
+    }
+
+    .fw-bold {
+      font-weight: 700;
+    }
+
+    .fst-italic {
+      font-style: italic;
+    }
+
+    .underline {
+      text-decoration: underline;
+    }
+
+    /* ---------------- SIZING ---------------- */
+
+    .sizing-card {
+      background: linear-gradient(135deg, #f3fff8, #effbf5);
+      border-color: #d5eee0;
+    }
+
+    .width-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    .width-class {
+      color: #079a40;
+      font-weight: 700;
+    }
+
+    .width-track {
+      height: 31px;
+      background: #58c27c;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .width-track span {
+      position: absolute;
+      right: 10px;
+      top: 6px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .w25 {
+      width: 25%;
+    }
+
+    .w50 {
+      width: 50%;
+    }
+
+    .w75 {
+      width: 75%;
+    }
+
+    .w100 {
+      width: 100%;
+    }
+
+    /* ---------------- OVERFLOW ---------------- */
+
+    .overflow-demo {
+      height: 75px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+      border: 1px solid #aeb8c8;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 24px;
+    }
+
+    .overflow-auto {
+      overflow: auto;
+      border-color: #0d5bea;
+    }
+
+    .overflow-hidden {
+      overflow: hidden;
+      border-color: #ef2020;
+    }
+
+    .overflow-visible {
+      overflow: visible;
+    }
+
+    /* ---------------- MARGIN / PADDING ---------------- */
+
+    .spacing-title {
+      color: #183e88;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .spacing-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .spacing-outer {
+      border: 1px dashed #f5a400;
+      padding: 9px;
+      height: 88px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spacing-inner {
+      background: #ffb12d;
+      color: white;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .margin-1 {
+      width: 56%;
+      height: 37px;
+    }
+
+    .margin-3 {
+      width: 75%;
+      height: 47px;
+    }
+
+    .margin-5 {
+      width: 100%;
+      height: 67px;
+    }
+
+    .padding-row .spacing-outer {
+      border-color: #3b9bf0;
+    }
+
+    .padding-row .spacing-inner {
+      background: #3c9bf0;
+    }
+
+    .padding-1 {
+      width: 48%;
+      height: 32px;
+    }
+
+    .padding-3 {
+      width: 75%;
+      height: 48px;
+    }
+
+    .padding-5 {
+      width: 100%;
+      height: 67px;
+    }
+
+    /* ---------------- FOOTER INFO ---------------- */
+
+    .info-box {
+      margin-top: 14px;
+      min-height: 79px;
+      background: #eaf2ff;
+      border: 1px solid #c6d9fa;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 12px 18px;
+      gap: 15px;
+      color: #142d5d;
+      font-size: 16px;
+    }
+
+    .info-icon {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #1260dd;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 800;
+      font-size: 23px;
+    }
+
+    .info-box strong {
+      color: #0759ce;
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+
+    @media (max-width: 1100px) {
+      .utility-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .top-navbar {
+        height: auto;
+        min-height: 60px;
+        padding: 8px 15px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        gap: 12px;
+        font-size: 19px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        margin-top: 5px;
+      }
+
+      .nav-links a {
+        padding: 8px 10px;
+        font-size: 14px;
+      }
+
+      .page {
+        padding: 15px;
+      }
+
+      .utility-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .small-bg-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="top-navbar">
+    <div class="brand">
+      <div class="brand-logo">B</div>
+      <span>Bootstrap Utility Classes</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+
+  <main class="page">
+
+    <!-- Hero -->
+    <header class="hero">
+      <h1>Bootstrap Utility Classes Example</h1>
+      <p>This page demonstrates the use of Bootstrap utility classes.</p>
+    </header>
+
+
+    <!-- TOP ROW -->
+    <section class="utility-grid">
+
+      <!-- 1. Background -->
+      <div class="utility-card">
+        <h2>1. Background</h2>
+
+        <div class="bg-grid">
+          <div class="bg-box bg-primary">.bg-primary</div>
+          <div class="bg-box bg-success">.bg-success</div>
+
+          <div class="bg-box bg-danger">.bg-danger</div>
+          <div class="bg-box bg-warning">.bg-warning</div>
+        </div>
+
+        <div class="small-bg-grid">
+          <div class="bg-box bg-info">.bg-info</div>
+          <div class="bg-box bg-light">.bg-light</div>
+          <div class="bg-box bg-dark">.bg-dark</div>
+          <div class="bg-box bg-white">.bg-white</div>
+        </div>
+      </div>
+
+
+      <!-- 2. Colour -->
+      <div class="utility-card">
+        <h2>2. Colour (Text)</h2>
+
+        <div class="color-list">
+          <div class="color-row">
+            <span class="color-class primary">.text-primary</span>
+            <span class="primary">This text is primary</span>
+          </div>
+
+          <div class="color-row">
+            <span class="color-class success">.text-success</span>
+            <span class="success">This text is success</span>
+          </div>
+
+          <div class="color-row">
+            <span class="color-class danger">.text-danger</span>
+            <span class="danger">This text is danger</span>
+          </div>
+
+          <div class="color-row">
+            <span class="color-class warning">.text-warning</span>
+            <span class="warning">This text is warning</span>
+          </div>
+
+          <div class="color-row">
+            <span class="color-class info">.text-info</span>
+            <span class="info">This text is info</span>
+          </div>
+
+          <div class="color-row">
+            <span class="color-class muted">.text-muted</span>
+            <span class="muted">This text is muted</span>
+          </div>
+
+          <div class="color-row">
+            <span class="color-class dark">.text-dark</span>
+            <span class="dark">This text is dark</span>
+          </div>
+
+          <div class="color-row">
+            <span class="color-class light">.text-light</span>
+            <span class="light">This text is light</span>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 3. Border -->
+      <div class="utility-card">
+        <h2>3. Border</h2>
+
+        <div class="border-list">
+          <div class="border-demo border-default">
+            <strong>.border</strong>&nbsp; (default border)
+          </div>
+
+          <div class="border-demo border-primary">
+            <strong>.border-primary</strong>
+          </div>
+
+          <div class="border-demo border-success">
+            <strong>.border-success</strong>
+          </div>
+
+          <div class="border-demo border-danger">
+            <strong>.border-danger</strong>
+          </div>
+
+          <div class="border-demo border-warning">
+            <strong>.border-warning</strong>
+          </div>
+
+          <div class="border-demo border-none">
+            <strong>.border-0</strong>&nbsp; (no border)
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 4. Display -->
+      <div class="utility-card">
+        <h2>4. Display</h2>
+
+        <div class="display-section">
+
+          <div class="display-block">
+            .d-block
+          </div>
+
+          <div class="inline-row">
+            <div class="inline-box inline-green">
+              .d-inline
+            </div>
+
+            <div class="inline-box inline-blue">
+              .d-inline
+            </div>
+          </div>
+
+          <div class="flex-demo">
+            <div class="flex-title">.d-flex</div>
+
+            <div class="flex-items">
+              <div class="flex-item"></div>
+              <div class="flex-item"></div>
+              <div class="flex-item"></div>
+            </div>
+          </div>
+
+          <div class="none-demo">
+            .d-none (hidden)
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- BOTTOM ROW -->
+    <section class="bottom-grid">
+
+      <!-- 5. Text -->
+      <div class="utility-card text-card">
+        <h2>5. Text</h2>
+
+        <div class="text-row">
+          <strong class="primary">.text-start</strong>
+          <span class="text-start">Left aligned text.</span>
+        </div>
+
+        <div class="text-row">
+          <strong class="primary">.text-center</strong>
+          <span class="text-center">Center aligned text.</span>
+        </div>
+
+        <div class="text-row">
+          <strong class="primary">.text-end</strong>
+          <span class="text-end">Right aligned text.</span>
+        </div>
+
+        <div class="text-divider"></div>
+
+        <div class="text-row">
+          <strong class="text-upper">.text-uppercase</strong>
+          <span class="text-upper">uppercase text</span>
+        </div>
+
+        <div class="text-row">
+          <strong class="primary">.fw-bold</strong>
+          <span class="fw-bold">This text is bold.</span>
+        </div>
+
+        <div class="text-row">
+          <strong class="primary">.fst-italic</strong>
+          <span class="fst-italic">This text is italic.</span>
+        </div>
+
+        <div class="text-row">
+          <strong class="primary">.text-decoration-underline</strong>
+          <span class="underline">Underline text</span>
+        </div>
+      </div>
+
+
+      <!-- 6. Sizing -->
+      <div class="utility-card sizing-card">
+        <h2>6. Sizing (Width)</h2>
+
+        <div class="width-row">
+          <span class="width-class">.w-25</span>
+          <div class="width-track w25"></div>
+          <span>25%</span>
+        </div>
+
+        <div class="width-row">
+          <span class="width-class">.w-50</span>
+          <div class="width-track w50"></div>
+          <span>50%</span>
+        </div>
+
+        <div class="width-row">
+          <span class="width-class">.w-75</span>
+          <div class="width-track w75"></div>
+          <span>75%</span>
+        </div>
+
+        <div class="width-row">
+          <span class="width-class">.w-100</span>
+          <div class="width-track w100">
+            <span>100%</span>
+          </div>
+          <span></span>
+        </div>
+      </div>
+
+
+      <!-- 7. Overflow -->
+      <div class="utility-card">
+        <h2>7. Overflow</h2>
+
+        <div class="overflow-demo overflow-auto">
+          <strong class="primary">.overflow-auto</strong><br>
+          This is a long content. When the content is too
+          large, it will add scrollbars automatically.
+        </div>
+
+        <div class="overflow-demo overflow-hidden">
+          <strong class="danger">.overflow-hidden</strong><br>
+          This content is too large and it will be hidden.
+        </div>
+
+        <div class="overflow-demo overflow-visible">
+          <strong class="success">.overflow-visible</strong><br>
+          This content is visible outside the box.<br>
+          Even if it goes beyond the container.
+        </div>
+      </div>
+
+
+      <!-- 8. Margin & Padding -->
+      <div class="utility-card">
+        <h2>8. Margin &amp; Padding</h2>
+
+        <div class="spacing-title">Margin (m-*)</div>
+
+        <div class="spacing-row">
+
+          <div class="spacing-outer">
+            <div class="spacing-inner margin-1">
+              .m-1
+            </div>
+          </div>
+
+          <div class="spacing-outer">
+            <div class="spacing-inner margin-3">
+              .m-3
+            </div>
+          </div>
+
+          <div class="spacing-outer">
+            <div class="spacing-inner margin-5">
+              .m-5
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="spacing-title">Padding (p-*)</div>
+
+        <div class="spacing-row padding-row">
+
+          <div class="spacing-outer">
+            <div class="spacing-inner padding-1">
+              .p-1
+            </div>
+          </div>
+
+          <div class="spacing-outer">
+            <div class="spacing-inner padding-3">
+              .p-3
+            </div>
+          </div>
+
+          <div class="spacing-outer">
+            <div class="spacing-inner padding-5">
+              .p-5
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- Information -->
+    <div class="info-box">
+      <div class="info-icon">i</div>
+
+      <div>
+        This section shows the use of Bootstrap utility classes:<br>
+        <strong>
+          Background, Colour, Border, Display, Text, Sizing, Overflow,
+          Margin &amp; Padding.
+        </strong>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
